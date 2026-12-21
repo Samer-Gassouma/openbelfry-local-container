@@ -1,0 +1,13 @@
+.git
+.gitignore
+.dockerignore
+README.md
+ORCH_LOG.md
+run.sh
+compose.yaml
+*.log
+*.tmp
+__pycache__
+*.pyc
+.venv
+data
