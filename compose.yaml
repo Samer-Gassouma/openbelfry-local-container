@@ -1,0 +1,27 @@
+services:
+  belfry:
+    build:
+      context: .
+      # Build steps need DNS/network (git clone, apt-get, cargo); host networking works
+      # reliably across Docker, Podman and Tailscale/corporate DNS setups.
+      network: host
+    image: openbelfry-local:latest
+    container_name: openbelfry-local
+    ports:
+      - "8180:8100"
+    environment:
+      BELFRY_PORT: "8180"
+      BELFRY_HOST: "127.0.0.1"
+      BELFRY_ADMIN_EMAIL: "dev@belfry.local"
+    volumes:
+      - belfry-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8100/health >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 45s
+
+volumes:
+  belfry-data:
